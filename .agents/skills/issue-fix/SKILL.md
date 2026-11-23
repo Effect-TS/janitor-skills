@@ -1,6 +1,6 @@
 ---
 name: issue-fix
-description: Required instructions for filing an issue
+description: You must read this before filing an issue
 ---
 
 Read over the issue, and create a multica issue for it summarizing the intent of the change.
