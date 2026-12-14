@@ -1,10 +1,14 @@
 ---
 name: issue-fix
-description: You must read this before filing an issue
+description: Read before filing an issue through the Molti MCP server.
 ---
 
-Read over the issue, and create a multica issue for it summarizing the intent of the change.
+Read the request and any linked issue. Get agreement in the thread before filing unless someone explicitly asked you to create an issue.
 
-- Assign the issue to a relevant multica project.
-- Capture all the information required into the issue. Multica can't use the same tools and see chat threads like you can.
-- Create the issue in the "todo" state
+Inspect the available tools with `searchTools({ server: "molti" })` before calling them.
+
+1. Use `mcp.molti.list_projects` to match the request to a project by name and linked repositories. Check its workflow for the `todo` stage. Ask in the thread if the project is ambiguous or that stage is missing.
+2. Call `mcp.molti.create_issue` with the returned `projectId`, `stage: "todo"`, a concise `title` and a self-contained `description`. Include the intended change, affected repositories, relevant evidence, expected outcome and a link to the source thread when available. The implementer may lack access to this chat or its tools. Leave assignment to the project's workflow.
+3. Report the returned issue `key` in the thread. Include a link if Molti provides one.
+
+If the Molti tools are unavailable, say so and share the draft in the thread. If creation has an uncertain outcome, check `mcp.molti.list_issues` for the issue before retrying.
